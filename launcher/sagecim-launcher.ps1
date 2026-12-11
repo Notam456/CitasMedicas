@@ -166,12 +166,19 @@ function Localizar-Navegador() {
             "$env:ProgramFiles(x86)\BraveSoftware\Brave-Browser\Application\brave.exe",
             "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\Application\brave.exe"
         )
+        supermium = @(
+            "C:\Supermium\chrome.exe",
+            "$env:ProgramFiles\Supermium\chrome.exe",
+            "$env:ProgramFiles(x86)\Supermium\chrome.exe",
+            "$env:LOCALAPPDATA\Supermium\chrome.exe"
+        )
     }
     $orden = switch ($config.browser) {
-        'brave'  { @('brave', 'edge', 'chrome') }
-        'edge'   { @('edge', 'chrome', 'brave') }
-        'chrome' { @('chrome', 'edge', 'brave') }
-        default  { @('edge', 'chrome', 'brave') }
+        'supermium' { @('supermium', 'chrome', 'edge', 'brave') }
+        'brave'      { @('brave', 'supermium', 'edge', 'chrome') }
+        'edge'       { @('edge', 'supermium', 'chrome', 'brave') }
+        'chrome'     { @('chrome', 'supermium', 'edge', 'brave') }
+        default      { @('supermium', 'edge', 'chrome', 'brave') }
     }
     foreach ($nombre in $orden) {
         foreach ($ruta in $rutas[$nombre]) {
@@ -183,7 +190,7 @@ function Localizar-Navegador() {
 
 function Abrir-Ventana([string]$url) {
     $navegadorPath = Localizar-Navegador
-    if (-not $navegadorPath) { throw 'No se encontro Microsoft Edge, Chrome ni Brave. Instala uno de ellos para usar SAGECIM.' }
+    if (-not $navegadorPath) { throw 'No se encontro Supermium, Edge, Chrome ni Brave. Instala Supermium para usar SAGECIM en Windows 7.' }
     return Start-Process -FilePath $navegadorPath -ArgumentList @("--app=$url", "--user-data-dir=$profileDir", '--start-maximized', '--no-first-run', '--no-default-browser-check') -PassThru
 }
 

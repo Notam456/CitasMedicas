@@ -13,7 +13,7 @@
         "maatwebsite/excel": "^3.1",
         "owen-it/laravel-auditing": "^14.0",
         "realrashid/sweet-alert": "^7.3",
-        "spatie/laravel-permission": "^7.4",
+        "spatie/laravel-permission": "^6.25",
         "sweetalert2/laravel": "^1.4"
     },
     "require-dev": {
@@ -82,6 +82,9 @@
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        },
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
